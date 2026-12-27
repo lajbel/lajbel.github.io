@@ -63,19 +63,9 @@ export const socials = [
         link: "https://lajbel.itch.io",
     },
     {
-        name: "LinkedIn",
-        icon: "linkedin",
-        link: "https://linkedin.com/in/lajbel",
-    },
-    {
         name: "GitHub",
         icon: "github",
         link: "https://github.com/lajbel",
-    },
-    {
-        name: "Ko-fi",
-        icon: "kofi",
-        link: "https://ko-fi.com/lajbel",
     },
 ];
 

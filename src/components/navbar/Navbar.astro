@@ -1,0 +1,41 @@
+---
+import { importantLinks, socials } from "@/config";
+import Logo from "@components/images/Logo.astro";
+import { Icon } from "astro-icon/components";
+---
+
+<div class="ljcontent">
+  <div id="navbar" class="py-10 w-full max-w-[1140px] m-auto px-4">
+    <div class='bg-primary w-full min-h-12 rounded-lg text-white flex justify-between' data-theme='light'>
+      <a href="/" class="btn btn-ghost h-full w-fit">
+        <Logo class="fill-current h-16 w-16" />
+        <span class="text-lg">lajbel.com</span>
+      </a>
+
+      <nav class='flex'>
+
+      </nav>
+
+      <ul class="menu menu-horizontal flex justify-center min-h-full items-center">
+        {
+          socials.map((social) => (
+            <li class="text-white text-2xl">
+              <a
+                class="h-full"
+                href={social.link}
+                target="_blank"
+                aria-label={"my " + social.name}
+              >
+                <Icon name={`simple-icons:${social.icon}`} />
+              </a>
+            </li>
+          ))
+        }
+        </ul>
+      </div>
+
+  </div>
+    <div class="w-full">
+      <slot />
+  </div>
+</div>

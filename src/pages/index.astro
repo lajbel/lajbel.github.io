@@ -4,6 +4,10 @@ import Hero from "@/components/common/Hero.astro";
 import QuickAccess from "@/components/QuickAccess.astro";
 import Base from "@/layouts/Base.astro";
 import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+const allBlogPosts = await getCollection("blog");
+import juicyBeatSrc from "../assets/images/banners/juicybeat.png"
+import lajbagSrc from "../assets/images/lajbag.png"
 ---
 
 <Base
@@ -13,21 +17,70 @@ import { Image } from "astro:assets";
             "I lead and manage projects related to video games and web. I’ve worked with different teams, taking part in leadership, problem-solving and making sure things get done.",
     }}
 >
-    <Hero class="flex-col-reverse gap-16 mt-6 lg:flex-row lg:mt-0">
-        <section class="text-left text-balance max-w-md min-w-40">
-            <h1 class="text-5xl font-semibold text-primary mb-4">
-                I make games, game engines and tools for the web
-            </h1>
-            <p class="text-lg mb-3">
-                I create, lead and manage projects related to video games and
-                web.
-            </p>
-            <p class="text-lg mb-3">
-                I’ve worked with different teams, taking part in leadership,
-                problem-solving and making sure things get done.
-            </p>
+  <div class="w-full min-h-screen gap-16 lg:flex-row max-w-[1140px] mx-auto px-4">
+        <section class="text-left text-balance w-full min-w-40">
+            <div class="grid auto-rows-[192px] lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-4 lg:grid-flow-col">
+              <div
+                class='row-span-2 bg-primary rounded-lg'
+              >
+                <img src="/lajuice.png" class="rounded-lg w-full object-contain"/>
+              </div>
+              <div
+                class='row-span-1 bg-base-200 rounded-lg border-primary border-2 flex flex-col justify-between'
+               >
+                 <p class="text-lg p-4 text-center">
+                  I'm a games developer. I've made some little games and I'm a mantainer in KAPLAY.
+                 </p>
 
-            <div class="space-y-4">
+                 <div class="w-full flex justify-center p-2 gap-2">
+                  <Image src={lajbagSrc} class="w-[42px] object-contain" alt="An elephant." />
+                  <Image src={lajbagSrc} class="w-[42px] object-contain" alt="An elephant." />
+                  <Image src={lajbagSrc} class="w-[42px] object-contain" alt="An elephant." />
+                 </div>
+               </div>
+              <div
+                class='row-span-1 bg-base-200 rounded-lg relative'
+              >
+                <Image src={juicyBeatSrc} class="absolute rounded-lg h-full w-full object-cover brightness-50 " alt="An image of my next game, Juicy Beat." />
+                <div class="absolute h-full w-full">
+                  <div class="w-full h-full flex justify-center items-center">
+
+                    Play my new game! Juicy Beat
+                  </div>
+                </div>
+              </div>
+              <div
+                class='row-span-2 bg-base-200 rounded-lg flex p-2'
+               >
+                 <div class="relative">
+
+                 </div>
+               </div>
+
+              <div
+                class='row-span-3 bg-primary rounded-lg p-4'
+              >
+                <h2 class="font-medium text-xl mb-4">My latest blogs</h2>
+                <ul>
+                {
+                allBlogPosts.map((blog) => <>
+                  <li><a class="flex link-hover justify-stretch" href={`/blog/${blog.slug}`}><span class="block w-full">{new Date(blog.data.date).toLocaleDateString()}</span> <span class="block w-full">{blog.data.title}</span></a></li>
+                </>)
+                }
+                </ul>
+              </div>
+
+               <!-- {[...Array(7)].map((_, i) => (
+                <div
+                  key={i}
+                  class={`row-span-1 rounded-lgborder-2 border-slate-400/10 bg-neutral-100 p-4 dark:bg-neutral-900 ${
+                    i === 3 || i === 6 ? "row-span-2" : ""
+                  }`}
+                ></div>
+              ))} -->
+            </div>
+
+            <!-- <div class="space-y-4">
                 <QuickAccess
                     name="KAPLAY"
                     label="Featured Project"
@@ -43,15 +96,7 @@ import { Image } from "astro:assets";
                     url="https://lajbel.itch.io/juicy-beat"
                     imageUrl="jbicon.png"
                 />
-            </div>
+            </div> -->
         </section>
-
-        <figure>
-            <Image
-                src={birdyImage}
-                alt="Potrait"
-                class="max-w-xs rounded-lg shadow-2xl lg:max-w-sm"
-            />
-        </figure>
-    </Hero>
+  </div>
 </Base>

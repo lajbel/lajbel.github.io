@@ -1,6 +1,7 @@
 ---
 import Footer from "@/components/common/Footer.astro";
 import Sidebar from "@/components/sidebar/Sidebar.astro";
+import Navbar from "@components/navbar/Navbar.astro"
 import { ClientRouter } from "astro:transitions";
 import "@/styles/fonts.css";
 import "@/styles/icons.css";
@@ -42,12 +43,10 @@ const { url } = Astro;
         <ClientRouter />
     </head>
     <body>
-        <Sidebar>
-            <div class="ljcontent pb-8">
-                <slot />
-            </div>
+        <Navbar>
+            <slot />
             <Footer />
-        </Sidebar>
+        </Navbar>
 
         <script>
         document.addEventListener("astro:page-load", () => {
